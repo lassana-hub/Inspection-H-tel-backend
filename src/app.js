@@ -3,6 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const { errorHandler } = require("./middleware/errorHandler");
 
+const authRouter = require("./modules/user/user.routes");
 const hotelRouter = require("./modules/hotel/hotel.routes");
 const {
   hotelValetRouter,
@@ -24,7 +25,10 @@ app.get("/health", (_req, res) =>
   res.json({ status: "ok", timestamp: new Date().toISOString() }),
 );
 
-// Hôtels (inclut les routes /hotels/:id/rooms)
+// Auth
+app.use("/auth", authRouter);
+
+// Hôtels
 app.use("/hotels", hotelRouter);
 
 // Valets

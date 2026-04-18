@@ -27,6 +27,16 @@ const userSchema = new Schema(
       type: String,
       required: true,
     },
+    role: {
+      type: String,
+      enum: ["admin", "gouvernant"],
+      default: "gouvernant",
+    },
+    hotel: {
+      type: Schema.Types.ObjectId,
+      ref: "Hotel",
+      default: null,
+    },
     isAdmin: {
       type: Boolean,
       default: false,
